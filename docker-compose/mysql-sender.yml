@@ -1,0 +1,22 @@
+services:
+  mysql-sender:
+    build:
+      context: ../services/mysql-sender
+      dockerfile: Dockerfile
+    container_name: shop-mysql-sender
+    environment:
+      PIPELINE_URL: http://pipeline-apid:8080/api/v1/pipeline
+      MYSQL_SHARD_0_HOST: mysql-shard-0
+      MYSQL_SHARD_0_PORT: 3306
+      MYSQL_DB_0: shop_shard_0
+      MYSQL_USER_0: shop_user
+      MYSQL_PASSWORD_0: shop_password
+      MYSQL_SHARD_1_HOST: mysql-shard-1
+      MYSQL_SHARD_1_PORT: 3306
+      MYSQL_DB_1: shop_shard_1
+      MYSQL_USER_1: shop_user
+      MYSQL_PASSWORD_1: shop_password
+    volumes:
+      - ../shared:/shared
+    depends_on:
+      - pipeline-apid

@@ -1,0 +1,18 @@
+services:
+  pipeline-apid:
+    build:
+      context: ../services/pipeline-apid
+    container_name: pipeline-apid
+    restart: unless-stopped
+    ports:
+      - "8082:8080"
+    environment:
+      MYSQL_HOST: mysql-pipeline
+      MYSQL_DB: pipeline_db
+      MYSQL_USER: shop_user
+      MYSQL_PASSWORD: shop_password
+    volumes:
+      - ../shared:/shared
+    depends_on:
+      - mysql-pipeline
+      

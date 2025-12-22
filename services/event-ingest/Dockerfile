@@ -26,8 +26,11 @@ COPY --from=builder /app/main .
 # Копируем конфигурацию
 COPY --from=builder /app/config ./config
 
+COPY entrypoint.sh /root/entrypoint.sh
+
+RUN chmod +x /root/entrypoint.sh
 # Обертка для подготовки директории и очистки при остановке
-RUN echo '#!/usr/bin/env bash\n\nset -e\nSERVICE_DIR="/shared/events"\nmkdir -p "$SERVICE_DIR"\ncleanup() {\n  echo "Cleaning $SERVICE_DIR ..."\n  rm -rf "$SERVICE_DIR"/* || true\n}\ntrap cleanup EXIT TERM INT\nexec /root/main\n' > /root/entrypoint.sh && chmod +x /root/entrypoint.sh
+#RUN echo '#!/usr/bin/env bash\n\nset -e\nSERVICE_DIR="/shared/events"\nmkdir -p "$SERVICE_DIR"\ncleanup() {\n  echo "Cleaning $SERVICE_DIR ..."\n  rm -rf "$SERVICE_DIR"/* || true\n}\ntrap cleanup EXIT TERM INT\nexec /root/main\n' > /root/entrypoint.sh && chmod +x /root/entrypoint.sh
 
 EXPOSE 8080
 

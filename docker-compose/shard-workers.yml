@@ -8,11 +8,13 @@ services:
       - SHARD_ID=0
       - MYSQL_URL=mysql://shop_user:shop_password@mysql-shard-0:3306/shop_shard_0
       - BALANCE_DAEMON_URL=http://balance-daemon:8081
+      - PIPELINE_URL=http://pipeline-apid:8080/api/v1/pipeline
     volumes:
       - ../shared:/shared
     depends_on:
       - mysql-shard-0
       - balance-daemon
+      - pipeline-apid
 
   shard-worker-1:
     build:
@@ -23,8 +25,10 @@ services:
       - SHARD_ID=1
       - MYSQL_URL=mysql://shop_user:shop_password@mysql-shard-1:3306/shop_shard_1
       - BALANCE_DAEMON_URL=http://balance-daemon:8081
+      - PIPELINE_URL=http://pipeline-apid:8080/api/v1/pipeline
     volumes:
       - ../shared:/shared
     depends_on:
       - mysql-shard-1
       - balance-daemon
+      - pipeline-apid
