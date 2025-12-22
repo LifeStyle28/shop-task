@@ -4,5 +4,9 @@ services:
       context: ../services/shard-splitter
       dockerfile: Dockerfile
     container_name: shop-shard-splitter
+    environment:
+      PIPELINE_URL: http://pipeline-apid:8080/api/v1/pipeline
     volumes:
       - ../shared:/shared
+    depends_on:
+      - pipeline-apid
