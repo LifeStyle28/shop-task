@@ -13,6 +13,8 @@ services:
       - ../db/ddl.sql:/docker-entrypoint-initdb.d/01-ddl.sql
       - mysql_shard_0_data:/var/lib/mysql
     command: --default-authentication-plugin=mysql_native_password
+    networks:
+      - network
 
   mysql-shard-1:
     image: mysql:8.0
@@ -28,6 +30,8 @@ services:
       - ../db/ddl.sql:/docker-entrypoint-initdb.d/01-ddl.sql
       - mysql_shard_1_data:/var/lib/mysql
     command: --default-authentication-plugin=mysql_native_password
+    networks:
+      - network
 
   mysql-pipeline:
     image: mysql:8.0
@@ -43,6 +47,8 @@ services:
       - ../db/pipeline_ddl.sql:/docker-entrypoint-initdb.d/01-pipeline-ddl.sql
       - mysql_pipeline_data:/var/lib/mysql
     command: --default-authentication-plugin=mysql_native_password
+    networks:
+      - network
 volumes:
   mysql_shard_0_data:
   mysql_shard_1_data:

@@ -6,3 +6,6 @@ services:
     container_name: shop-shard-splitter
     volumes:
       - ../shared:/shared
+    networks:
+      - network
+

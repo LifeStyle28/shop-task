@@ -9,7 +9,7 @@ idle_timeout = 120
 max_payload_size = 1048576
 validation_timeout = 5
 max_batch_size = 1000
-generation_interval = 10  # секунд между генерациями
+generation_interval = 5  # секунд между генерациями
 events_per_batch = 500    # максимальное количество событий за раз
 
 [logging]
